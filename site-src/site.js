@@ -783,3 +783,111 @@
     '<p style="margin-top:14px;color:var(--ink-3)">※ 이 문서는 데모 사이트용으로 작성된 예시이며 법적 효력이 없습니다.</p>' +
     '</div>';
 })();
+
+/* ══════════════════════════════════════════════════════════════
+   랜딩 인터랙션 — 권한 시점 토글 · 마진 시뮬레이터
+   (로그인 전에도 제품 완성도를 그대로 체감할 수 있게)
+   ══════════════════════════════════════════════════════════════ */
+(function(){
+  'use strict';
+
+  /* ── 1. 사장님 ↔ 매니저 시점 ─────────────────────────────── */
+  var panel = document.getElementById('stagePanel');
+  var segBtns = Array.prototype.slice.call(document.querySelectorAll('[data-stage-role]'));
+
+  function money(n){
+    var v = Number(n) || 0;
+    return v.toLocaleString('ko-KR', { maximumFractionDigits: 1 });
+  }
+
+  function paintRole(role){
+    if (!panel) return;
+    var isManager = role === 'manager';
+    panel.setAttribute('data-role', isManager ? 'manager' : 'owner');
+
+    segBtns.forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-stage-role') === role));
+    });
+
+    Array.prototype.slice.call(panel.querySelectorAll('[data-owner]')).forEach(function(el){
+      var raw = el.getAttribute(isManager ? 'data-manager' : 'data-owner');
+      var unit = el.getAttribute('data-unit');
+      if (unit){
+        el.innerHTML = raw + '<span class="u">' + unit + '</span>';
+      } else {
+        el.textContent = raw;
+      }
+      el.classList.toggle('masked', isManager);
+    });
+
+    Array.prototype.slice.call(panel.querySelectorAll('.lock-tag')).forEach(function(tag){
+      tag.hidden = !isManager;
+    });
+
+    var ava = document.getElementById('stageAva');
+    if (ava){
+      ava.textContent = isManager ? '박' : '김';
+      ava.classList.toggle('mgr', isManager);
+    }
+    var nm = document.getElementById('stageName');
+    if (nm) nm.textContent = isManager ? '박매니저' : '김대표';
+    var rl = document.getElementById('stageRole');
+    if (rl) rl.textContent = (isManager ? '매니저' : '사장님') + ' · 달빛 카페 강남점';
+    var note = document.getElementById('stageNote');
+    if (note) note.textContent = isManager
+      ? '매니저 시점에서는 급여·고정비·손익 금액이 가려집니다.'
+      : '사장님 계정은 급여·고정비·손익까지 모두 보입니다.';
+  }
+
+  segBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      paintRole(b.getAttribute('data-stage-role'));
+    });
+  });
+  paintRole('owner');
+
+  /* ── 2. 마진 시뮬레이터 ──────────────────────────────────── */
+  var priceEl = document.getElementById('simPrice');
+  var costEl = document.getElementById('simCost');
+  var qtyEl = document.getElementById('simQty');
+  var marginEl = document.getElementById('simMargin');
+  var rateEl = document.getElementById('simRate');
+  var monthEl = document.getElementById('simMonth');
+  var barEl = document.getElementById('simBar');
+  var noteEl = document.getElementById('simNote');
+
+  function num(el, fallback){
+    var n = parseFloat(String(el && el.value != null ? el.value : '').replace(/[^\d.]/g, ''));
+    return isFinite(n) && n >= 0 ? n : fallback;
+  }
+
+  function paintSim(){
+    if (!priceEl || !costEl) return;
+    var price = num(priceEl, 0);
+    var cost = num(costEl, 0);
+    var qty = num(qtyEl, 0);
+
+    var margin = price - cost;
+    var rate = price > 0 ? (cost / price) * 100 : 0;
+    var ratio = price > 0 ? Math.max(0, (margin / price) * 100) : 0;
+
+    if (marginEl) marginEl.textContent = money(margin) + '원';
+    if (rateEl) rateEl.textContent = rate.toFixed(1) + '%';
+    if (monthEl) monthEl.textContent = money(Math.max(0, margin) * qty) + '원';
+    if (barEl){
+      barEl.style.width = ratio.toFixed(1) + '%';
+      barEl.className = rate > 45 ? 'bad' : (rate > 35 ? 'warn' : '');
+    }
+    if (noteEl){
+      noteEl.className = 'sim-note' + (rate > 45 ? ' bad' : (rate > 35 ? ' warn' : ''));
+      noteEl.textContent = rate > 45
+        ? '원가율 45% 초과 · 판매가 조정 필요'
+        : (rate > 35 ? '원가율 35% 초과 · 목표보다 높습니다' : '원가율 목표 35% 이하 · 안정');
+    }
+  }
+
+  [priceEl, costEl, qtyEl].forEach(function(el){
+    if (el) el.addEventListener('input', paintSim);
+  });
+  paintSim();
+})();

@@ -47,6 +47,24 @@ with sync_playwright() as p:
     check('FAQ 6개', page.eval_on_selector_all('.ld-faq details', 'e=>e.length') == 6)
     check('가상 사업자 정보 표기', '데모용 가상 정보' in page.inner_text('.ld-foot .biz'))
 
+    # ── 랜딩 인터랙션: 권한 시점 토글 · 마진 시뮬레이터 ──
+    check('실시간 권한 패널', page.is_visible('#stagePanel'))
+    page.click('[data-stage-role="manager"]')
+    page.wait_for_timeout(250)
+    stage = page.inner_text('.stage-kpis') + page.inner_text('.stage-table')
+    check('매니저 시점 순수익 마스킹', '•••' in stage and '9,595,678' not in stage)
+    check('매니저 시점 안내 문구', '가려집니다' in page.inner_text('#stageNote'))
+    page.click('[data-stage-role="owner"]')
+    page.wait_for_timeout(250)
+    check('사장님 시점 금액 복원', '9,595,678' in page.inner_text('.stage-kpis'))
+
+    page.fill('#simPrice', '5000')
+    page.fill('#simCost', '1500')
+    page.wait_for_timeout(200)
+    check('시뮬레이터 원가율 30.0%', page.inner_text('#simRate') == '30.0%', page.inner_text('#simRate'))
+    check('시뮬레이터 잔당 마진 3,500원', page.inner_text('#simMargin') == '3,500원', page.inner_text('#simMargin'))
+    check('시뮬레이터 월 마진', page.inner_text('#simMonth') == '6,300,000원', page.inner_text('#simMonth'))
+
     page.click('[data-scroll="#pricing"]')
     page.wait_for_timeout(700)
     check('요금제 섹션 이동', page.evaluate("document.getElementById('siteRoot').scrollTop") > 400)
