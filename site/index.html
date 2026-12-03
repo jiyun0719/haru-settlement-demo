@@ -1312,9 +1312,9 @@ body.site-locked .toast{ display:none !important; }
 .chart-legend .ln{ width:12px; height:2px; border-radius:2px; display:inline-block; }
 .chart-legend .blue{ background:var(--brand); }
 .chart-legend .gray{ background:var(--ink4); }
-.chart-legend .lg-right{ margin-left:auto; }
+.chart-legend .lg-right{ margin-left:auto; display:inline-flex; align-items:center; gap:6px; }
 .chart-legend .lg-right b{ color:var(--ink); font-weight:650; font-variant-numeric:tabular-nums; }
-.chart-legend .spark{ width:40px; height:12px; margin-left:4px; overflow:visible; }
+.chart-legend .spark{ width:40px; height:12px; flex:none; overflow:visible; }
 .chart-axis{ display:flex; justify-content:space-between; margin-top:2px; padding-left:0; font-size:9.5px; color:var(--ink4); font-variant-numeric:tabular-nums; }
 
 /* 마진 시뮬레이터 */
@@ -2093,9 +2093,7 @@ html[data-theme="dark"] .card-lock{ background:color-mix(in srgb, var(--surface)
             <div class="chart-legend">
               <span><i class="ln blue"></i>매출</span>
               <span><i class="ln gray"></i>순수익</span>
-              <span class="lg-right">마지막 날 순수익 <b>412,600원</b>
-                <svg class="spark" viewBox="0 0 64 18" aria-hidden="true"><polyline points="1,14 10,12 19,13 28,9 37,10 46,6 55,7 63,3" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </span>
+              <span class="lg-right"><svg class="spark" viewBox="0 0 64 18" aria-hidden="true"><polyline points="1,14 10,12 19,13 28,9 37,10 46,6 55,7 63,3" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>마지막 날 순수익 <b>412,600원</b></span>
             </div>
             <div class="chart-axis"><span>11/17</span><span>11/24</span><span>11/30</span></div>
           </article>
