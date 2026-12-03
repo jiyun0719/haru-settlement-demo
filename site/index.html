@@ -1133,8 +1133,8 @@ body.site-locked .toast{ display:none !important; }
 }
 .ld *, .ld *::before, .ld *::after{ box-sizing:border-box; }
 .ld h1, .ld h2, .ld h3, .ld h4{ margin:0; font-weight:700; letter-spacing:-.03em; line-height:1.15; }
-.ld p, .ld ul, .ld ol, .ld dl, .ld dd, .ld dt, .ld li{ margin:0; padding:0; }
-.ld ul, .ld ol{ list-style:none; }
+.ld :where(p, ul, ol, dl, dd, dt, li){ margin:0; padding:0; }
+.ld :where(ul, ol){ list-style:none; }
 .ld button{ font:inherit; cursor:pointer; background:none; border:0; color:inherit; }
 .ld svg{ display:block; }
 .ld b, .ld strong{ font-weight:650; }
@@ -1341,10 +1341,10 @@ body.site-locked .toast{ display:none !important; }
 .sim-bar i{ display:block; height:100%; border-radius:99px; background:var(--brand); transition:width .25s ease; }
 .sim-bar i.warn{ background:#D97706; }
 .sim-bar i.bad{ background:var(--bad); }
-.sim-note{ font-size:10.5px; color:var(--ink3); margin-top:8px; }
-.sim-foot{ margin-top:auto; padding-top:14px; border-top:1px solid var(--soft2); font-size:10.5px; color:var(--ink4); line-height:1.5; }
-.sim-note.warn{ color:var(--warn); }
-.sim-note.bad{ color:var(--bad); }
+.ld .sim-note{ font-size:10.5px; color:var(--ink3); margin-top:8px; }
+.ld .sim-foot{ margin-top:auto; padding-top:14px; border-top:1px solid var(--soft2); font-size:10.5px; color:var(--ink4); line-height:1.5; }
+.ld .sim-note.warn{ color:var(--warn); }
+.ld .sim-note.bad{ color:var(--bad); }
 
 /* CSV 미니 */
 .csv-mini{ margin-top:14px; }
@@ -1398,7 +1398,7 @@ body.site-locked .toast{ display:none !important; }
 .sl-bar{ height:5px; border-radius:99px; background:var(--soft2); overflow:hidden; margin-top:5px; }
 .sl-bar i{ display:block; height:100%; border-radius:99px; background:var(--ink); }
 .sl-bar i.warn{ background:#D97706; }
-.stock-note{ margin-top:12px; padding-top:10px; border-top:1px solid var(--soft2); font-size:10.5px; color:var(--ink4); }
+.ld .stock-note{ margin-top:12px; padding-top:10px; border-top:1px solid var(--soft2); font-size:10.5px; color:var(--ink4); }
 
 /* ── 실제 화면 프레임 ─────────────────────────────────────── */
 .ld-frame{
